@@ -35,9 +35,19 @@ public-ip-address = { version = "0.4", features = ["encryption"] }
 # with `async` disabled
 public-ip-address = { version = "0.4", features = ["blocking"] }
 
-# for targets that do not support openssl
+# use the platform TLS stack (OpenSSL, SChannel or Security.framework) instead of rustls
+public-ip-address = { version = "0.4", default-features = false, features = ["native-tls"] }
+
+# explicitly select rustls (same as the default, handy together with default-features = false)
 public-ip-address = { version = "0.4", default-features = false, features = ["rustls-tls"] }
 ```
+
+### TLS backend
+
+By default the library uses [rustls](https://github.com/rustls/rustls) with aws-lc-rs as crypto provider and the
+platform certificate verifier (`default-tls`, which follows the `reqwest` 0.13 default).
+It needs no system OpenSSL, but aws-lc-sys compiles C code, so a C compiler is required at build time.
+Enable the `native-tls` feature to use the system TLS library instead.
 
 ## Example
 
