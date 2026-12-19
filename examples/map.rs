@@ -1,7 +1,7 @@
 use crossterm::{
-    event::{self, Event, KeyCode},
-    terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
     ExecutableCommand,
+    event::{self, Event, KeyCode},
+    terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
 };
 use public_ip_address::{lookup::LookupProvider, response::LookupResponse};
 use ratatui::{
@@ -10,7 +10,7 @@ use ratatui::{
     widgets::{canvas::*, *},
 };
 use std::{
-    io::{self, stdout, Stdout},
+    io::{self, Stdout, stdout},
     time::{Duration, Instant},
 };
 

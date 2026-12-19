@@ -2,7 +2,7 @@ use public_ip_address::*;
 use public_ip_address::{cache::ResponseCache, lookup::LookupProvider};
 use serial_test::serial;
 use std::net::IpAddr;
-use wiremock::{matchers::method, Mock as WireMock, MockServer, ResponseTemplate};
+use wiremock::{Mock as WireMock, MockServer, ResponseTemplate, matchers::method};
 
 /// Setup mock API endpoint
 #[cfg(not(feature = "blocking"))]

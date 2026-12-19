@@ -2,8 +2,8 @@
 
 use super::Result;
 use crate::{
-    lookup::{LookupProvider, Provider},
     LookupResponse,
+    lookup::{LookupProvider, Provider},
 };
 use std::net::IpAddr;
 
@@ -39,7 +39,7 @@ impl Provider for Mock {
 /// Helper module for mock API
 #[cfg(test)]
 pub mod helper {
-    use wiremock::{matchers::method, Mock as WireMock, MockServer, ResponseTemplate};
+    use wiremock::{Mock as WireMock, MockServer, ResponseTemplate, matchers::method};
 
     /// Setup mock API endpoint
     #[cfg(not(feature = "blocking"))]

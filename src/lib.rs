@@ -41,7 +41,7 @@ use std::net::IpAddr;
 
 use cache::ResponseCache;
 use error::{Error, Result};
-use lookup::{error::LookupError, LookupProvider, LookupService, Parameters};
+use lookup::{LookupProvider, LookupService, Parameters, error::LookupError};
 use response::LookupResponse;
 
 pub mod cache;
