@@ -35,8 +35,9 @@ public-ip-address = { version = "0.4", features = ["encryption"] }
 # with `async` disabled
 public-ip-address = { version = "0.4", features = ["blocking"] }
 
-# use the platform TLS stack (OpenSSL, SChannel or Security.framework) instead of rustls
-public-ip-address = { version = "0.4", default-features = false, features = ["native-tls"] }
+# use the platform TLS stack (OpenSSL, SChannel or Security.framework) instead of rustls;
+# the native-tls feature is not in the published 0.4 releases, it needs 0.5 or newer
+public-ip-address = { version = "0.5", default-features = false, features = ["native-tls"] }
 
 # explicitly select rustls (same as the default, handy together with default-features = false)
 public-ip-address = { version = "0.4", default-features = false, features = ["rustls-tls"] }
