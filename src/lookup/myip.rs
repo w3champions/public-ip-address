@@ -2,8 +2,8 @@
 
 use super::Result;
 use crate::{
-    lookup::{LookupProvider, Provider, ProviderResponse},
     LookupResponse,
+    lookup::{LookupProvider, Provider, ProviderResponse},
 };
 use serde::{Deserialize, Serialize};
 use std::net::{IpAddr, Ipv4Addr};

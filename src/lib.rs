@@ -41,7 +41,7 @@ use std::net::IpAddr;
 
 use cache::ResponseCache;
 use error::{Error, Result};
-use lookup::{error::LookupError, LookupProvider, LookupService, Parameters};
+use lookup::{LookupProvider, LookupService, Parameters, error::LookupError};
 use response::LookupResponse;
 
 pub mod cache;
@@ -154,7 +154,7 @@ pub async fn perform_lookup_with(
     }
 
     for (provider, param) in providers {
-        debug!("Performing lookup with provider {}", &provider);
+        debug!("Performing lookup with provider {}", provider);
         let response = LookupService::new(provider, param).lookup(target).await;
         if let Ok(response) = response {
             trace!("Successful response from provider");
@@ -234,17 +234,19 @@ pub async fn perform_cached_lookup_with(
         Ok(cache) => {
             // check if we are looking for a specific target
             if let Some(target) = target {
-                if !cache.target_is_expired(&target) && !flush {
-                    if let Some(target) = cache.lookup_address.get(&target) {
-                        trace!("Using cached value");
-                        return Ok(target.response.to_owned());
-                    }
-                }
-            } else if !cache.current_is_expired() && !flush {
-                if let Some(current) = cache.current_address {
+                if !cache.target_is_expired(&target)
+                    && !flush
+                    && let Some(target) = cache.lookup_address.get(&target)
+                {
                     trace!("Using cached value");
-                    return Ok(current.response);
+                    return Ok(target.response.to_owned());
                 }
+            } else if !cache.current_is_expired()
+                && !flush
+                && let Some(current) = cache.current_address
+            {
+                trace!("Using cached value");
+                return Ok(current.response);
             }
             cache
         }

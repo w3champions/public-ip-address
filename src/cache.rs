@@ -30,8 +30,8 @@
 //! }
 //! ```
 
-use crate::{error::CacheError, LookupResponse};
-use etcetera::{choose_base_strategy, BaseStrategy};
+use crate::{LookupResponse, error::CacheError};
+use etcetera::{BaseStrategy, choose_base_strategy};
 use log::{debug, trace};
 use serde::{Deserialize, Serialize};
 use std::{

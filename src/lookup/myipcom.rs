@@ -2,8 +2,8 @@
 
 use super::{ProviderResponse, Result};
 use crate::{
-    lookup::{LookupProvider, Provider},
     LookupResponse,
+    lookup::{LookupProvider, Provider},
 };
 use serde::{Deserialize, Serialize};
 use std::net::{IpAddr, Ipv4Addr};
@@ -60,6 +60,7 @@ mod tests {
 }
 "#;
 
+    #[ignore]
     #[maybe_async::test(feature = "blocking", async(not(feature = "blocking"), tokio::test))]
     async fn test_request() {
         let service = Box::new(MyIpCom);

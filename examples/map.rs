@@ -1,7 +1,7 @@
 use crossterm::{
-    event::{self, Event, KeyCode},
-    terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
     ExecutableCommand,
+    event::{self, Event, KeyCode},
+    terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
 };
 use public_ip_address::{lookup::LookupProvider, response::LookupResponse};
 use ratatui::{
@@ -10,7 +10,7 @@ use ratatui::{
     widgets::{canvas::*, *},
 };
 use std::{
-    io::{self, stdout, Stdout},
+    io::{self, Stdout, stdout},
     time::{Duration, Instant},
 };
 
@@ -62,24 +62,24 @@ impl App {
         loop {
             let _ = terminal.draw(|frame| app.ui(frame));
             let timeout = tick_rate.saturating_sub(last_tick.elapsed());
-            if event::poll(timeout)? {
-                if let Event::Key(key) = event::read()? {
-                    match key.code {
-                        KeyCode::Char('q') => break,
-                        KeyCode::Enter => app.lookup().await,
-                        KeyCode::Down | KeyCode::Char('j') => app.y -= 5.0 * app.scale,
-                        KeyCode::Up | KeyCode::Char('k') => app.y += 5.0 * app.scale,
-                        KeyCode::Right | KeyCode::Char('l') => app.x += 5.0 * app.scale,
-                        KeyCode::Left | KeyCode::Char('h') => app.x -= 5.0 * app.scale,
-                        KeyCode::Char('+') | KeyCode::Char('=') => app.scale *= 2.0,
-                        KeyCode::Char('-') | KeyCode::Char('_') => app.scale /= 2.0,
-                        KeyCode::Char('1') => app.marker = app.markers[0],
-                        KeyCode::Char('2') => app.marker = app.markers[1],
-                        KeyCode::Char('3') => app.marker = app.markers[2],
-                        KeyCode::Char('4') => app.marker = app.markers[3],
-                        KeyCode::Char('5') => app.marker = app.markers[4],
-                        _ => {}
-                    }
+            if event::poll(timeout)?
+                && let Event::Key(key) = event::read()?
+            {
+                match key.code {
+                    KeyCode::Char('q') => break,
+                    KeyCode::Enter => app.lookup().await,
+                    KeyCode::Down | KeyCode::Char('j') => app.y -= 5.0 * app.scale,
+                    KeyCode::Up | KeyCode::Char('k') => app.y += 5.0 * app.scale,
+                    KeyCode::Right | KeyCode::Char('l') => app.x += 5.0 * app.scale,
+                    KeyCode::Left | KeyCode::Char('h') => app.x -= 5.0 * app.scale,
+                    KeyCode::Char('+') | KeyCode::Char('=') => app.scale *= 2.0,
+                    KeyCode::Char('-') | KeyCode::Char('_') => app.scale /= 2.0,
+                    KeyCode::Char('1') => app.marker = app.markers[0],
+                    KeyCode::Char('2') => app.marker = app.markers[1],
+                    KeyCode::Char('3') => app.marker = app.markers[2],
+                    KeyCode::Char('4') => app.marker = app.markers[3],
+                    KeyCode::Char('5') => app.marker = app.markers[4],
+                    _ => {}
                 }
             }
 

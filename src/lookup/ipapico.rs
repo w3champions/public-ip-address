@@ -1,9 +1,9 @@
 //! <https://ipapi.co> lookup provider
 
-use super::{client::RequestBuilder, ProviderResponse, Result};
+use super::{ProviderResponse, Result, client::RequestBuilder};
 use crate::{
-    lookup::{LookupProvider, Provider},
     LookupResponse,
+    lookup::{LookupProvider, Provider},
 };
 use serde::{Deserialize, Serialize};
 use std::net::{IpAddr, Ipv4Addr};
